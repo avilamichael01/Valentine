@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine Puzzle 💌</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+    h1 { margin: 0 0 10px; }
+    .hint { background: #f7f7ff; border: 1px dashed #b9b9ff; border-radius: 12px; padding: 12px; }
+    input, button { font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid #ccc; }
+    button { cursor: pointer; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .msg { margin-top: 14px; padding: 12px; border-radius: 12px; display: none; }
+    .ok { background: #ecfff2; border: 1px solid #7bd79b; }
+    .no { background: #fff1f1; border: 1px solid #f1a1a1; }
+    code { background: #f3f3f3; padding: 2px 6px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💌 A tiny puzzle for you</h1>
+    <p>Crack the code to reveal a question.</p>
+
+    <div class="hint">
+      <strong>Hint:</strong> The secret is the answer to this:
+      <br><br>
+      <em>“What word appears once in a minute, twice in a moment, and never in a thousand years?”</em>
+      <br><br>
+      Enter that single letter below (uppercase or lowercase).
+    </div>
+
+    <div class="row">
+      <input id="guess" placeholder="Your code…" autocomplete="off" />
+      <button id="check">Unlock</button>
+    </div>
+
+    <div id="resultOk" class="msg ok">
+      ✅ Unlocked! <br><br>
+      <strong>Will you be my Valentine? 💖</strong><br>
+      <small>(Reply “yes” and I’ll plan something cute.)</small>
+    </div>
+
+    <div id="resultNo" class="msg no">
+      ❌ Not quite—try again. Tiny hint: it’s a <strong>single letter</strong>.
+    </div>
+
+    <p style="margin-top:16px; color:#666;">
+      Optional: If you get stuck, text me “hint” and I’ll give you one 😄
+    </p>
+  </div>
+
+  <script>
+    const correct = "m"; // answer is "M" as in minute/moment
+    const guessEl = document.getElementById("guess");
+    const ok = document.getElementById("resultOk");
+    const no = document.getElementById("resultNo");
+
+    document.getElementById("check").addEventListener("click", () => {
+      const g = (guessEl.value || "").trim().toLowerCase();
+      if (g === correct) {
+        ok.style.display = "block";
+        no.style.display = "none";
+      } else {
+        no.style.display = "block";
+        ok.style.display = "none";
+      }
+    });
+
+    guessEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("check").click();
+    });
+  </script>
+</body>
+</html>
+
